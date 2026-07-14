@@ -8,6 +8,34 @@ Drop a **floor plan** into the project, and the tool will:
    - **Luxury hotel** — boutique high-end finish  
    - **Basic tenant** — clean, durable letting-ready finish  
 
+## Example output
+
+Sample property: **3 bedroom house, Holyoake Walk, Ealing, W5**
+
+### Floor plan (input)
+
+![Floor plan — Holyoake Walk, Ealing](docs/examples/01_floorplan.jpg)
+
+### 3D model view
+
+Isometric cutaway generated from the plan analysis:
+
+![3D isometric cutaway of the home](docs/examples/02_3d_isometric_cutaway.jpg)
+
+### Imagined room finishes
+
+**Reception — luxury hotel vs basic tenant**
+
+| Luxury hotel finish | Basic tenant finish |
+|:-------------------:|:-------------------:|
+| ![Reception luxury](docs/examples/03_reception_luxury.jpg) | ![Reception tenant](docs/examples/04_reception_tenant.jpg) |
+
+**Kitchen — luxury hotel vs basic tenant**
+
+| Luxury hotel finish | Basic tenant finish |
+|:-------------------:|:-------------------:|
+| ![Kitchen luxury](docs/examples/05_kitchen_luxury.jpg) | ![Kitchen tenant](docs/examples/06_kitchen_tenant.jpg) |
+
 ## What you provide
 
 1. Put your floor plan image in the `floorplans/` folder  
@@ -18,8 +46,6 @@ Drop a **floor plan** into the project, and the tool will:
 floorplans/
   my-house-plan.jpg    ← your plan
 ```
-
-Optional: keep the sample Holyoake Walk listing under `floorplans/` as a reference.
 
 ## Setup
 
@@ -82,30 +108,25 @@ python run.py --floorplan floorplans\plan.jpg --skip-images
 python run.py --floorplan floorplans\plan.jpg --views isometric_cutaway exterior_street
 ```
 
+Default (no args) uses the sample plan at  
+`floorplans/samples/holyoake_walk_ealing_3bed.jpeg`.
+
 ## Project layout
 
 ```
 PictureProperty/
   floorplans/          ← put floor plans here
+  docs/examples/       ← README demo images
   src/                 ← analysis, 3D generation, stage 2 briefs
-  scripts/             ← helpers (continue stage 1, finalize stage 2)
+  scripts/             ← helpers
   run.py               ← CLI entrypoint
   .env.example         ← template for keys (safe to commit)
   .env                 ← your secrets (local only, git-ignored)
   output/              ← generated results (git-ignored)
 ```
 
-## Sample data
-
-The repo includes a saved Rightmove-style example:
-
-- **3 bedroom house, Holyoake Walk, Ealing, W5**  
-- Floor plan: `floorplans/3 bedroom house for sale in Holyoake Walk, Ealing, W5_files/513cb36999889bfc7d7f1afc99daacfd.jpeg`
-
-Default run without arguments uses that plan.
-
 ## Notes
 
 - Stage 1 uses **GPT-4o** (vision) + **gpt-image-1** by default (override with `IMAGE_MODEL` / `DALLE_MODEL` in `.env`).  
 - Stage 2 uses **Grok Imagine** for room and garden visualisations.  
-- Generated images and reports stay in `output/` and are not committed.
+- Generated run outputs stay in `output/` and are not committed; only the curated examples under `docs/examples/` ship with the repo.
