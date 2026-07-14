@@ -16,9 +16,9 @@ Drop a **floor plan** into the project, and the tool will:
 
 ### 3D model view
 
-Isometric cutaway generated from the plan analysis:
+Ground-floor 3D view generated from the plan analysis:
 
-![3D isometric cutaway of the home](docs/examples/02_3d_isometric_cutaway.jpg)
+![3D ground floor model of the home](docs/examples/02_3d_ground_floor.jpg)
 
 ### Imagined room finishes
 
