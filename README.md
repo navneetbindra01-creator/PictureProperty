@@ -10,11 +10,9 @@ Drop a **floor plan** into the project, and the tool will:
 
 ## Example output
 
-Sample property: **3 bedroom house, Holyoake Walk, Ealing, W5**
-
 ### Floor plan (input)
 
-![Floor plan — Holyoake Walk, Ealing](docs/examples/01_floorplan.jpg)
+![Floor plan](docs/examples/01_floorplan.jpg)
 
 ### 3D model view
 
