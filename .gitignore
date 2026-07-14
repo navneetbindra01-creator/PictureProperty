@@ -1,0 +1,30 @@
+# Secrets — never commit
+.env
+.env.local
+*.pem
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Pipeline outputs (regenerated locally)
+output/
+
+# Local estate-agent page dumps (tracking junk) — keep only samples/
+floorplans/**/*_files/
+floorplans/**/*.html
+floorplans/**/*.download
+!floorplans/samples/
+!floorplans/samples/**
+!floorplans/README.md
+
+# OS / editor
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
